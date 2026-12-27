@@ -169,7 +169,14 @@ def blanket(s,x0,x1,y,w,z):
 def sip(s,b,n,side,a,d,rz,fy=-.05):
     """bottle tilts to the mouth while drinking, then is gone"""
     key(b,1,rot=(0,0,0)); key(b,a-1,rot=(0,0,0)); s.hold(b,n,side,a,a+d,(-.075 if side=='L' else .075,fy,.045),(-58,0,rz)); key(b,a+d+1,(0,0,-9))
+SHELF=((142,34,9,-5,14),(121,39,38,-7,3),(122,40,63,-3,2))      # right arm on each bottle's place (solved on the skeleton), standing at (-1.36,1.36) facing 262
+def shelf_arm(a,f,i,hold=4):
+    from char import bone
+    u,sd,fo,h,ln=SHELF[i]
+    for q in(f,f+hold): bone(a.C,'uparm.R',q,(u,0,sd)); bone(a.C,'forearm.R',q,(fo,0,0)); bone(a.C,'hand.R',q,(h,0,0)); a.lean(q,ln)
+    a.busy['R']=f+hold
 def lie_down(a,f,x,y,z):
+    if a.track and f-a.track[-1][0]>1: p=a.pos(f-1); a._place(f-1,p.x,p.y,a.track[-1][2],p.z)
     a.rx=-90; a.place(f,x,y,-90,z); a.fix(f)
 # -------------------------------------------------- 4
 def s4():
@@ -255,22 +262,22 @@ def s6a():
     Y.place(1,-4.4,-1.6,90); s.shot('day7',(-1.9,-6.2,1.65),(-1.25,-.5,1.35),36,5.6,(-1,-.7,1.4),full=True,card='DAY 7',push=(1.,1.10,.5,.5)); Y.walk(2,78,(-2.18,-.78),rz_end=94); O.turn(40,-97); O.gaze(46,(-2.18,-.78,1.5)); Y.gaze(4,yh); s.wait(3.6)
     yh2=(-2.18,-.78,1.5); s.shot('seven_days',(-2.62,-1.86,1.54),(-1.36,-.72,1.45),50,2.8,None,['OldMan','Youness'],push=(1.,1.06,.55,.42)); O.feel(s.t,smile=.8,op=.85); s.wait(.2); s.say('e13',to=yh2,energy=.8); s.shot('it_wanted_to',(-.86,-1.82,1.54),(-2.12,-.80,1.46),52,2.8,None,['Youness','OldMan']); s.wait(.3); Y.feel(s.t-4,smirk=.8,smile=.5,one=.8); s.say('e14',to=yh); s.wait(.7)
     a=s.t; s.shot('three_bottles',(-1.98,-1.62,1.42),(-1.62,-.80,1.16),50,2.8,(-1.6,-.85,1.15),['OldMan'],push=(1.,1.10,.5,.5)); O.busy={'L':a,'R':a}; O.hand(a-6,'both','L',250); O.hand(a-6,'both','R',250); 
-    for i,b in enumerate(bs): key(b[0],1,(0,0,-9)); key(b[0],a-3,(0,0,-9)); s.hold(b[0],'OldMan','L',a-2,a+330,((i-1)*.030,-.045+(i-1)*.062,.030))
+    for i,b in enumerate(bs): key(b[0],1,(0,0,-9)); key(b[0],a-3,(0,0,-9)); s.hold(b[0],'OldMan','L',a-2,a+330,((i-1)*.011,-.010-(i-1)*.052,.024)); b[0].scale=(.8,)*3
     O.gaze(a-8,(-1.65,-.85,1.1)); s.fx('shimmer',a+2,.6); s.wait(1.9)
     s.shot('be_careful',(-2.62,-1.86,1.54),(-1.36,-.72,1.40),46,2.8,None,['OldMan','Youness'],push=(1.,1.12,.55,.42)); O.feel(s.t,smile=.2,tilt=4,op=.95); Y.gaze(s.t-6,(-1.65,-.85,1.15)); s.say('f1',to=yh2,energy=.7); s.wait(.3); s.shot('i_mean_it',(-.86,-1.82,1.54),(-2.12,-.80,1.46),52,2.8,None,['Youness','OldMan'],push=(1.,1.06,.5,.42)); Y.feel(s.t-3,smirk=0,smile=.8,one=0,up=.6,tilt=-6); s.wait(.3); s.say('f2',to=yh,g={'R':'chest'},energy=.7); Y.react(s.t-12,'nod'); s.wait(.7); s.save()
 # -------------------------------------------------- 6b  tomorrow, I'll decide
 def s6b():
-    s=Stage('6b','night',10,town=False); bedroom('night'); bs=[bottle(i) for i in range(3)]; [s.prop(*b) for b in bs]; import town as T; into_town(); T.point('MedGlow',(-1.62,1.60,1.70),2.2,(.25,1.,.85),.05); s.root(); Y,=s.cast('Youness'); s.nose('Youness',8.5); Y.place(1,1.9,-.75,-90); s.all_start(); sx=[-1.74,-1.60,-1.46]; from char import bone,lids
-    s.shot('shelf',(1.25,-2.75,1.75),(-1.0,1.0,1.22),32,4,(-1.1,1.,1.4),full=True,push=(1.,1.07,.55,.45)); Y.walk(2,58,(-1.12,.95),rz_end=211); Y.feel(1,smile=.9,up=.4); Y.gaze(50,(-1.6,1.7,1.6)); Y.hand(64,'reach','L',34); Y.lean(70,16); Y.lean(104,16); Y.lean(116,0)
-    for i,b in enumerate(bs): s.hold(b[0],'Youness','L',1,76+8*i,((i-1)*.03,-.07,.03)); key(b[0],86+8*i,(sx[i],1.72,1.573)); s.fx('clink',86+8*i,.6)
-    Y.react(112,'nod'); s.wait(5.4)
+    s=Stage('6b','night',10,town=False); bedroom('night'); bs=[bottle(i) for i in range(3)]; [s.prop(*b) for b in bs]; import town as T; into_town(); T.point('MedGlow',(-1.62,1.60,1.70),2.2,(.25,1.,.85),.05); s.root(); Y,=s.cast('Youness'); s.nose('Youness',8.5); Y.place(1,1.9,-1.2,-90); s.all_start(); sx=[-1.74,-1.60,-1.46]; from char import bone,lids
+    s.shot('shelf',(-1.95,-1.95,1.82),(-1.02,1.2,1.26),31,4,(-1.1,1.,1.4),full=True,push=(1.,1.07,.55,.45)); Y.walk(2,60,(-1.36,1.36),rz_end=262); Y.feel(1,smile=.9,up=.4); Y.gaze(56,(-1.7,1.7,1.6)); arm_(Y,69,'rest','R'); Y.lean(69,0); [shelf_arm(Y,f,i) for i,f in enumerate((80,94,108))]; arm_(Y,124,'rest','R'); Y.lean(124,0)
+    for i,b in enumerate(bs): s.hold(b[0],'Youness','R',1,81+14*i,((i-1)*.045,-.05,-.03)); key(b[0],84+14*i,(sx[i],1.72,1.573)); s.fx('clink',84+14*i,.6)
+    Y.react(118,'nod'); s.wait(6.)
     a=s.t; lie_down(Y,a-1,.16,.95,.66); Y.lean(a-1,0); Y.busy={'L':a-14,'R':a-14}; arm_(Y,a-1,'rest','L'); bl=blanket(s,.0,1.28,.95,1.0,.56); key(bl,1,(0,0,-9)); key(bl,a-1,(0,0,0)); bone(Y.C,'head',a-1,(0,-14,0)); Y.h=(0,-14,0)
     s.shot('tomorrow',(.55,-.75,1.45),(1.55,.88,.82),44,2.8,(1.6,.9,.8),push=(1.,1.07,.6,.5)); Y.feel(a-2,smile=.5,op=.8,up=.2); s.wait(.7); s.say('f3',energy=.4); f=s.t; Y.feel(f,14,smile=.5,op=.45); lids(Y.C,f+22,.45); lids(Y.C,f+34,0); [lids(Y.C,q,0) for q in range(f+38,f+260,20)]; s.end=f+30; s.wait(1.7)
     s.shot('glow',(-.70,.05,1.62),(-1.56,1.70,1.60),56,2.8,(-1.6,1.72,1.62),[],push=(1.,1.16,.55,.5)); s.fx('shimmer',s.t+6,.7); s.wait(3.6); s.save()
 # -------------------------------------------------- 7a  morning: the first dose
 def s7a():
-    s=Stage('7a','morning',11,town=False); bedroom('morning'); bs=[bottle(i) for i in range(3)]; [s.prop(*b) for b in bs]; s.root(); Y,=s.cast('Youness'); s.nose('Youness',8.5); Y.place(1,-1.12,.95,211); s.all_start(); [key(b[0],1,(x,1.72,1.573)) for b,x in zip(bs,(-1.74,-1.60,-1.46))]
-    s.shot('sunrise',(1.0,-2.75,1.7),(-.95,1.0,1.28),33,4,(-1.1,1.,1.4),full=True,push=(1.,1.08,.5,.45)); s.fx('birds',1,.7); Y.gaze(4,(-1.74,1.7,1.6)); Y.hand(20,'reach','L',10); Y.lean(28,14); Y.lean(46,0); key(bs[0][0],32,(-1.74,1.72,1.573)); s.hold(bs[0][0],'Youness','L',40,118,(0,-.02,-.03)); Y.turn(48,383,14); Y.walk(62,100,(-.55,-.50),rz_end=0); Y.hand(110,'palm','L',12); s.wait(5.)
+    s=Stage('7a','morning',11,town=False); bedroom('morning'); bs=[bottle(i) for i in range(3)]; [s.prop(*b) for b in bs]; s.root(); Y,=s.cast('Youness'); s.nose('Youness',8.5); Y.place(1,-1.36,1.36,262); s.all_start(); [key(b[0],1,(x,1.72,1.573)) for b,x in zip(bs,(-1.74,-1.60,-1.46))]
+    s.shot('sunrise',(-1.95,-1.95,1.78),(-.95,1.2,1.30),31,4,(-1.1,1.,1.4),full=True,push=(1.,1.08,.5,.45)); s.fx('birds',1,.7); Y.gaze(4,(-1.74,1.7,1.6)); arm_(Y,14,'rest','R'); Y.lean(14,0); shelf_arm(Y,28,0,5); arm_(Y,46,'rest','R'); Y.lean(46,0); key(bs[0][0],31,(-1.74,1.72,1.573)); s.hold(bs[0][0],'Youness','R',34,119,(0,-.02,-.03)); Y.turn(48,383,14); Y.walk(62,100,(-.55,-.50),rz_end=0); Y.hand(110,'palm','R',12); s.wait(5.)
     a=s.t; c=((-.55,-2.02,1.56),(-.55,-.50,1.46),50,2.8,(-.55,-.6,1.5)); s.shot('drink',*c,push=(1.,1.06,.5,.42)); Y.place(a-1,-.55,-.50,0); Y.gaze(a-8,(-.55,-2.,1.5)); Y.hand(a-8,'drink','L',36); sip(s,bs[0][0],'Youness','L',a-1,46,0); Y.feel(a,op=.9,up=.4); from char import bone; [bone(Y.C,'head',a+t,(p,0,0)) for t,p in((10,0),(18,-22),(38,-22),(48,0))]; Y.feel(a+18,op=.3); Y.feel(a+42,op=1.3,up=1.); s.fx('gulp',a+22); s.fx('gulp',a+32); Y.relax(a+44,'L'); s.wait(2.2)
     a=s.t; s.shot('transform',(-1.28,-1.68,1.55),(-.58,-.62,1.48),54,2.8,None,push=(1.,1.10,.5,.42)); Y.gaze(a-10,(-.55,-2.,1.5)); Y.feel(a,op=1.4,up=1.5); from char import look; look(Y.C,a+10,0,13,14); look(Y.C,a+50,0,13,8); look(Y.C,a+62,0,0); s.fx('medicine',a+12); Y.dose(a+12,46); s.wait(3.2)
     s.shot('my_face',*c,push=(1.02,1.10,.5,.42)); Y.hand(s.t-4,'nose','R',22); Y.feel(s.t+4,smile=.6,op=1.25,up=1.2); s.wait(1.3); Y.relax(s.t-6,'R'); s.say('g1',energy=.8); Y.feel(s.t,smile=1.,squint=.6,op=.95); s.wait(1.2); s.save()
@@ -285,7 +292,7 @@ def s7b():
     a=s.t; s.shot('gift',*tw,['Youness','Mia'],push=(1.,1.07,.5,.45)); Y.busy={'L':a-20,'R':a-20}; Y.hand(a-8,'both','L',58); s.hold(bs[0][0],'Youness','L',a-1,a+50,(0,-.02,-.03)); g0=a+52; s.wait(.3); s.say('g8',to=mh); M.gaze(s.t-22,(-8.75,-.9,1.1)); M.feel(s.t-14,op=1.35,up=1.3,frown=0,tilt=-4,smile=.4); M.hand(a+30,'both','R',30); s.wait(1.2)
     a=s.t; s.shot('mia_drinks',*mc,['Mia'],push=(1.,1.08,.5,.42)); from char import bone,look; M.busy['R']=a-10; M.gaze(a-10,(-9.2,-1.6,1.5)); M.hand(a-4,'drink','R',30); s.hold(bs[0][0],'Mia','R',g0,a-2,(0,-.02,-.03)); sip(s,bs[0][0],'Mia','R',a-1,40,0); [bone(M.C,'head',a+t,(p,M.h[1],0)) for t,p in((8,0),(16,-20),(32,-20),(42,0))]; M.feel(a+14,op=.3,smile=0); M.feel(a+36,op=1.45,up=1.6); s.fx('gulp',a+18); s.fx('gulp',a+28); M.relax(a+36,'R'); s.fx('medicine',a+50); M.dose(a+50,58); look(M.C,a+54,0,13,12); look(M.C,a+100,0,13,7); look(M.C,a+112,0,0); s.wait(5.)
     M.gaze(s.t-6,(-8.8,-.75,0.),7); s.wait(.5); M.feel(s.t-4,smile=1.,op=1.2,up=1.2); s.say('g9',g={'L':'open','R':'open'},energy=1.3); M.gaze(s.t-4,yh); s.wait(.7)
-    a=s.t; s.shot('one_left',(-8.85,-4.35,1.56),(-8.80,-.9,1.38),44,2.8,(-8.8,-1.0,1.45),['Youness','Mia','Johnny'],push=(1.,1.07,.5,.42)); Y.place(a-1,-9.28,-1.42,60); M.place(a-1,-8.34,-1.42,-60); yh=(-9.28,-1.42,1.5); mh=(-8.34,-1.42,1.5); Y.gaze(a-8,mh); M.gaze(a-8,yh); Y.busy['R']=a-10; Y.hand(a,'both','R',60); s.hold(bs[1][0],'Youness','R',a-1,a+230,(0,-.02,-.03)); s.wait(.3); s.say('g10',to=mh); f=s.t-14; J.place(f-1,-16.6,-.48,90); J.walk(f,f+190,(-10.75,-.48),per=28); J.h=(-2,0,0); s.wait(2.6); M.gaze(s.t-34,(-9.6,-.5,1.5)); Y.gaze(s.t-28,(-9.6,-.5,1.5)); [x.feel(s.t-30,op=1.3,up=1.2,smile=.1) for x in(Y,M)]; M.gaze(s.t-4,yh); Y.gaze(s.t,mh); s.say('g11',to=yh); Y.react(s.t-6,'nod'); M.react(s.t-2,'nod'); s.wait(1.); s.save()
+    a=s.t; s.shot('one_left',(-8.85,-4.35,1.56),(-8.80,-.9,1.38),44,2.8,(-8.8,-1.0,1.45),['Youness','Mia','Johnny'],push=(1.,1.07,.5,.42)); Y.place(a-1,-9.28,-1.42,60); M.place(a-1,-8.34,-1.42,-60); yh=(-9.28,-1.42,1.5); mh=(-8.34,-1.42,1.5); Y.gaze(a-8,mh); M.gaze(a-8,yh); Y.busy['R']=a-10; Y.hand(a,'both','R',60); s.hold(bs[1][0],'Youness','R',a-1,a+230,(0,-.02,-.03)); s.wait(.3); s.say('g10',to=mh); f=s.t-14; J.place(f-1,-16.6,-.48,90); J.walk(f,f+72,(-14.25,-.48),per=28); J.h=(-2,0,0); s.wait(2.6); M.gaze(s.t-34,(-9.6,-.5,1.5)); Y.gaze(s.t-28,(-9.6,-.5,1.5)); [x.feel(s.t-30,op=1.3,up=1.2,smile=.1) for x in(Y,M)]; M.gaze(s.t-4,yh); Y.gaze(s.t,mh); s.say('g11',to=yh); Y.react(s.t-6,'nod'); M.react(s.t-2,'nod'); s.wait(1.); s.save()
 # -------------------------------------------------- 8
 def scarf(s,x,y):
     from char import mkobj,cloth_mat,pmat; n=150; w=.15; vs=[];fs=[]; col=[]

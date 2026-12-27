@@ -335,7 +335,7 @@ def build_body(name,c,B):
         d=d+folds(p,q,.0050,[(1.0,.055,None,62),(1.165,.05,s-.035,70)]+([(1.03,.05,s+.075,95),(.86,.045,s+.115,120)] if full else [(1.13,.03,s+.045,90)]))
         # openings are hollow, so sleeves, hem and collar have visible cloth thickness
         if not full: d=S(d,cap(q,e-ax1*.026,e+ax1*.05,.0445*w*sw-.0055),.002); d=np.where((np.abs((q-e)@ax1+.017)<.0016)&(q[...,0]>s-.005),d+.0012,d)
-        else: tt=(q-A[2])@ax2; d=np.where((tt>-.036)&(tt<.01)&(q[...,0]>s+.04),d+.0016*np.sin(np.arctan2(q[...,1]-A[2][1],q[...,0]-A[2][0])*22)-.001,d) if not robe else S(d,cap(q,A[2]-ax2*.07,A[2]+ax2*.05,.049*sw),.003)
+        else: tt=(q-A[2])@ax2; d=np.where((tt>-.036)&(tt<.01)&(q[...,0]>s+.04),d+.0016*np.sin(np.arctan2(q[...,1]-A[2][1],q[...,0]-A[2][0])*22)-.001,d) if not robe else S(d,cap(q,A[2]-ax2*.040,A[2]+ax2*.05,.040*sw,.049*sw),.003)
         d=np.where(q[...,0]<s+.045,np.maximum(d,hem-z),d); d=np.where(np.abs(z-hem-.022)<.0022,d+.0012,d)
         d=S(d,cap(p,(0,.041,1.325),(0,.030,1.42),.0605,.080),.008)
         d=U(d,ell(p,(0,.112,1.312),(.055,.013,.034)),.014)      # closes the shirt under the back of the collar
@@ -531,7 +531,7 @@ def c_boss(v,q,mix):     # suit: shirt front, tie, lapels, buttons, watch chain
     for zz in(.94,.99): mix((np.hypot(x-.012,z-zz)<.0075)*f*1.,(.45,.30,.09))
     mix((np.abs(z-(1.005-.022*np.sin(np.clip((x-.012)/.085,0,1)*math.pi)))<.0028)*(x>.012)*(x<.097)*f*1.,(.70,.45,.10))
 def c_old(v,q,mix):      # wrap robe with sash
-    x,z=v[:,0],v[:,2]; f=v[:,1]<.03; ed=np.interp(z,[.3,1.0,1.31],[.03,.0,-.055]); mix((np.abs(x-ed)<.012)*f*(z<1.30)*1.,(.33,.22,.10)); mix((np.abs(z-1.0)<.030)*1.,(.20,.085,.035)); mix((np.abs(z-1.0)<.030)*(np.sin(z*900)>0)*.35,(.08,.03,.015)); mix((z<.30)*.35,(.02,.016,.012))
+    x,z=v[:,0],v[:,2]; f=v[:,1]<.03; ed=np.interp(z,[.3,1.0,1.31],[.03,.0,-.055]); mix((np.abs(x-ed)<.012)*f*(z<1.30)*1.,(.33,.22,.10)); bl=(np.abs(z-1.0)<.030)*(q[:,0]<.172); mix(bl*1.,(.20,.085,.035)); mix(bl*(np.sin(z*900)>0)*.35,(.08,.03,.015)); mix((z<.30)*.35,(.02,.016,.012))
 def c_jenny(v,q,mix):    # blouse under a dungaree bib
     x,z=v[:,0],v[:,2]; f=v[:,1]<.0; den=(.055,.105,.20); mix((q[:,0]<.092)*(z<1.175)*f*1.,den); mix((z<.985)*(q[:,0]<.155)*1.,den); mix((np.abs(q[:,0]-.068)<.014)*(z>=1.165)*(z<1.312)*1.,den); mix((np.hypot(q[:,0]-.070,z-1.160)<.0085)*f*1.,(.55,.36,.10)); mix((np.abs(z-1.168)<.0016)*(q[:,0]<.092)*f*1.,(.50,.33,.12)); mix((q[:,0]<.045)*(np.abs(z-1.075)<.0018)*f*1.,(.50,.33,.12)); mix((np.abs(q[:,0]-.045)<.0018)*(z<1.075)*(z>1.0)*f*1.,(.50,.33,.12))
 def _cast(kind):
