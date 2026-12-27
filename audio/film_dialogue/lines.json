@@ -1,0 +1,428 @@
+{
+ "a1": {
+  "who": "Vendor",
+  "text": "Fresh fish! Caught this morning!",
+  "dur": 1.55,
+  "ph": "f\u0279\u02c8\u025b\u0283 f\u02c8\u026a\u0283! k\u02c8\u0254\u02d0t \u00f0\u026as m\u02c8\u0254\u02d0\u0279n\u026a\u014b!"
+ },
+ "a2": {
+  "who": "HatMan",
+  "text": "Do you like my new hat?",
+  "dur": 1.4,
+  "ph": "d\u02c8u\u02d0 ju\u02d0 l\u02c8a\u026ak ma\u026a n\u02c8u\u02d0 h\u02c8\u00e6t?"
+ },
+ "a3": {
+  "who": "Neighbour",
+  "text": "I love it.",
+  "dur": 0.9,
+  "ph": "a\u026a l\u02c8\u028cv \u026at."
+ },
+ "a4": {
+  "who": "Boss",
+  "text": "Good evening. The bridge is broken, the soup is cold, and I forgot your name.",
+  "dur": 4.95,
+  "ph": "\u0261\u02c8\u028ad \u02c8i\u02d0vn\u026a\u014b. \u00f0\u0259 b\u0279\u02c8\u026ad\u0292 \u026az b\u0279\u02c8o\u028ak\u0259n, \u00f0\u0259 s\u02c8u\u02d0p \u026az k\u02c8o\u028ald, \u00e6nd a\u026a f\u025a\u0261\u02c8\u0251\u02d0t j\u028a\u0279 n\u02c8e\u026am."
+ },
+ "a5": {
+  "who": "HatMan",
+  "text": "Now that's an honest man.",
+  "dur": 1.5,
+  "ph": "n\u02c8a\u028a \u00f0\u00e6ts \u0250n \u02c8\u0251\u02d0n\u026ast m\u02c8\u00e6n."
+ },
+ "a6": {
+  "who": "Johnny",
+  "text": "Nothing to see here! Perfectly normal nose!",
+  "dur": 2.59,
+  "ph": "n\u02c8\u028c\u03b8\u026a\u014b t\u0259 s\u02c8i\u02d0 h\u02c8\u026a\u0279! p\u02c8\u025c\u02d0f\u025bktli n\u02c8\u0254\u02d0\u0279m\u0259l n\u02c8o\u028az!"
+ },
+ "a7": {
+  "who": "Johnny",
+  "text": "I meant to do that.",
+  "dur": 1.08,
+  "ph": "a\u026a m\u02c8\u025bnt t\u0259 d\u02c8u\u02d0 \u00f0\u02c8\u00e6t."
+ },
+ "b1": {
+  "who": "Youness",
+  "text": "One bowl. And this time, I'm watching it.",
+  "dur": 1.99,
+  "ph": "w\u02c8\u028cn b\u02c8o\u028al. \u00e6nd \u00f0\u026as t\u02c8a\u026am, a\u026am w\u02c8\u0251\u02d0t\u0283\u026a\u014b \u026at."
+ },
+ "b2": {
+  "who": "OldMan",
+  "text": "What's your name?",
+  "dur": 1.27,
+  "ph": "w\u02cc\u028cts j\u028a\u0279 n\u02c8e\u026am?"
+ },
+ "b3": {
+  "who": "Youness",
+  "text": "Youness.",
+  "dur": 0.64,
+  "ph": "j\u02ccu\u02d0n\u0259s."
+ },
+ "b4": {
+  "who": "OldMan",
+  "text": "Look, son. If you complete three tasks for me, I'll give you three doses of medicine. Each one can reduce the length of someone's nose.",
+  "dur": 9.62,
+  "ph": "l\u02c8\u028ak, s\u02c8\u028cn. \u026af ju\u02d0 k\u0259mpl\u02c8i\u02d0t \u03b8\u0279\u02c8i\u02d0 t\u02c8\u00e6sks f\u0254\u02d0\u0279 m\u02cci\u02d0, a\u026al \u0261\u02c8\u026av ju\u02d0 \u03b8\u0279\u02c8i\u02d0 d\u02c8o\u028as\u1d7bz \u028cv m\u02c8\u025bd\u0259s\u0259n. \u02c8i\u02d0t\u0283 w\u02c8\u028cn k\u00e6n \u0279\u1d7bd\u02c8u\u02d0s \u00f0\u0259 l\u02c8\u025b\u014b\u03b8 \u028cv s\u02c8\u028cmw\u028cnz n\u02c8o\u028az."
+ },
+ "b5": {
+  "who": "Youness",
+  "text": "What do I have to do?",
+  "dur": 1.07,
+  "ph": "w\u02cc\u028ct d\u02c8u\u02d0 a\u026a h\u00e6v t\u0259 d\u02c8u\u02d0?"
+ },
+ "b6": {
+  "who": "OldMan",
+  "text": "First, visit your neighbor Jenny. Warn her. If her father's nose grows another meter, it could kill him.",
+  "dur": 7.43,
+  "ph": "f\u02c8\u025c\u02d0st, v\u02c8\u026az\u026at j\u028a\u0279 n\u02c8e\u026ab\u025a d\u0292\u02c8\u025bni. w\u02c8\u0254\u02d0\u0279n h\u025c\u02d0. \u026af h\u025c\u02d0 f\u02c8\u0251\u02d0\u00f0\u025az n\u02c8o\u028az \u0261\u0279\u02c8o\u028az \u0250n\u02c8\u028c\u00f0\u025a m\u02c8i\u02d0\u027e\u025a, \u026at k\u028ad k\u02c8\u026al h\u02cc\u026am."
+ },
+ "b7": {
+  "who": "Youness",
+  "text": "That's a strange first task.",
+  "dur": 1.54,
+  "ph": "\u00f0\u00e6ts \u0250 st\u0279\u02c8e\u026and\u0292 f\u02c8\u025c\u02d0st t\u02c8\u00e6sk."
+ },
+ "b8": {
+  "who": "OldMan",
+  "text": "It is a strange town.",
+  "dur": 2.1,
+  "ph": "\u026a\u027e \u026az \u0250 st\u0279\u02c8e\u026and\u0292 t\u02c8a\u028an."
+ },
+ "c1": {
+  "who": "Youness",
+  "text": "Jenny, it's about your father's nose.",
+  "dur": 1.8,
+  "ph": "d\u0292\u02c8\u025bni, \u026ats \u0250b\u02cca\u028at j\u028a\u0279 f\u02c8\u0251\u02d0\u00f0\u025az n\u02c8o\u028az."
+ },
+ "c2": {
+  "who": "Jenny",
+  "text": "What did he do now?",
+  "dur": 1.05,
+  "ph": "w\u02cc\u028ct d\u02c8\u026ad hi\u02d0 d\u02c8u\u02d0 n\u02c8a\u028a?"
+ },
+ "c3": {
+  "who": "Youness",
+  "text": "If it grows another meter, it could kill him.",
+  "dur": 2.27,
+  "ph": "\u026af \u026at \u0261\u0279\u02c8o\u028az \u0250n\u02c8\u028c\u00f0\u025a m\u02c8i\u02d0\u027e\u025a, \u026at k\u028ad k\u02c8\u026al h\u02cc\u026am."
+ },
+ "c4": {
+  "who": "Jenny",
+  "text": "One meter. That's only twenty lies. He does that before breakfast.",
+  "dur": 3.72,
+  "ph": "w\u02c8\u028cn m\u02c8i\u02d0\u027e\u025a. \u00f0\u00e6ts \u02c8o\u028anli tw\u02c8\u025bnti l\u02c8a\u026az. hi\u02d0 d\u02c8\u028cz \u00f0\u00e6t b\u1d7bf\u02cc\u0254\u02d0\u0279 b\u0279\u02c8\u025bkf\u0259st."
+ },
+ "c5": {
+  "who": "Jenny",
+  "text": "I asked him to stop. He promised. His nose grew.",
+  "dur": 3.06,
+  "ph": "a\u026a \u02c8\u00e6skt h\u02cc\u026am t\u0259 st\u02c8\u0251\u02d0p. hi\u02d0 p\u0279\u02c8\u0251\u02d0m\u026ast. h\u026az n\u02c8o\u028az \u0261\u0279\u02c8u\u02d0."
+ },
+ "c6": {
+  "who": "Johnny",
+  "text": "I heard that! I never lie!",
+  "dur": 1.6,
+  "ph": "a\u026a h\u02c8\u025c\u02d0d \u00f0\u02c8\u00e6t! a\u026a n\u02c8\u025bv\u025a l\u02c8a\u026a!"
+ },
+ "c7": {
+  "who": "Jenny",
+  "text": "Nineteen.",
+  "dur": 0.81,
+  "ph": "n\u02c8a\u026anti\u02d0n."
+ },
+ "c8": {
+  "who": "Jenny",
+  "text": "Thank you for telling me. Really.",
+  "dur": 1.78,
+  "ph": "\u03b8\u02c8\u00e6\u014bk ju\u02d0 f\u0254\u02d0\u0279 t\u02c8\u025bl\u026a\u014b m\u02cci\u02d0. \u0279\u02c8i\u0259li."
+ },
+ "d1": {
+  "who": "OldMan",
+  "text": "Second task. Five buckets of water, from the well.",
+  "dur": 4.05,
+  "ph": "s\u02c8\u025bk\u0259nd t\u02c8\u00e6sk. f\u02c8a\u026av b\u02c8\u028ck\u026ats \u028cv w\u02c8\u0254\u02d0\u027e\u025a, f\u0279\u028cm\u00f0\u0259 w\u02c8\u025bl."
+ },
+ "d2": {
+  "who": "Youness",
+  "text": "Only five?",
+  "dur": 0.82,
+  "ph": "\u02c8o\u028anli f\u02c8a\u026av?"
+ },
+ "d3": {
+  "who": "Youness",
+  "text": "One.",
+  "dur": 0.52,
+  "ph": "w\u02cc\u028cn."
+ },
+ "d4": {
+  "who": "Youness",
+  "text": "Two.",
+  "dur": 0.58,
+  "ph": "t\u02c8u\u02d0."
+ },
+ "d5": {
+  "who": "Youness",
+  "text": "Still two.",
+  "dur": 0.82,
+  "ph": "st\u02c8\u026al t\u02c8u\u02d0."
+ },
+ "d6": {
+  "who": "OldMan",
+  "text": "I count five. Well done.",
+  "dur": 2.34,
+  "ph": "a\u026a k\u02c8a\u028ant f\u02c8a\u026av. w\u02c8\u025bl d\u02c8\u028cn."
+ },
+ "d7": {
+  "who": "Youness",
+  "text": "My arms disagree.",
+  "dur": 1.14,
+  "ph": "ma\u026a \u02c8\u0251\u02d0\u0279mz d\u02cc\u026as\u0250\u0261\u0279\u02c8i\u02d0."
+ },
+ "e1": {
+  "who": "OldMan",
+  "text": "The last task is the hardest. One whole week, without a single lie.",
+  "dur": 5.47,
+  "ph": "\u00f0\u0259 l\u02c8\u00e6st t\u02c8\u00e6sk \u026az \u00f0\u0259 h\u02c8\u0251\u02d0\u0279d\u026ast. w\u02c8\u028cn h\u02c8o\u028al w\u02c8i\u02d0k, w\u026a\u00f0\u02cca\u028at \u0250 s\u02c8\u026a\u014b\u0261\u0259l l\u02c8a\u026a."
+ },
+ "e2": {
+  "who": "Keeper",
+  "text": "Good soup?",
+  "dur": 0.72,
+  "ph": "\u0261\u02c8\u028ad s\u02c8u\u02d0p?"
+ },
+ "e3": {
+  "who": "Youness",
+  "text": "It's very hot.",
+  "dur": 0.94,
+  "ph": "\u026ats v\u02c8\u025b\u0279i h\u02c8\u0251\u02d0t."
+ },
+ "e4": {
+  "who": "HatMan",
+  "text": "And my hat?",
+  "dur": 0.81,
+  "ph": "\u00e6nd ma\u026a h\u02c8\u00e6t?"
+ },
+ "e5": {
+  "who": "Youness",
+  "text": "It is definitely a hat.",
+  "dur": 1.27,
+  "ph": "\u026a\u027e \u026az d\u02c8\u025bf\u026an\u0259tli \u0250 h\u02c8\u00e6t."
+ },
+ "e6": {
+  "who": "Mia",
+  "text": "Did you miss me?",
+  "dur": 0.85,
+  "ph": "d\u02c8\u026ad ju\u02d0 m\u02c8\u026as m\u02cci\u02d0?"
+ },
+ "e7": {
+  "who": "Youness",
+  "text": "Yes.",
+  "dur": 0.55,
+  "ph": "j\u02c8\u025bs."
+ },
+ "e8": {
+  "who": "Mia",
+  "text": "That was fast.",
+  "dur": 0.92,
+  "ph": "\u00f0\u00e6t w\u028cz f\u02c8\u00e6st."
+ },
+ "e9": {
+  "who": "Johnny",
+  "text": "Am I a good singer?",
+  "dur": 1.35,
+  "ph": "\u00e6m a\u026a \u0250 \u0261\u02c8\u028ad s\u02c8\u026a\u014b\u025a?"
+ },
+ "e10": {
+  "who": "Youness",
+  "text": "You are very loud.",
+  "dur": 1.01,
+  "ph": "ju\u02d0 \u0251\u02d0\u0279 v\u02c8\u025b\u0279i l\u02c8a\u028ad."
+ },
+ "e11": {
+  "who": "Keeper",
+  "text": "Who broke this bowl?",
+  "dur": 1.06,
+  "ph": "h\u02ccu\u02d0 b\u0279\u02c8o\u028ak \u00f0\u026as b\u02c8o\u028al?"
+ },
+ "e12": {
+  "who": "Youness",
+  "text": "I did. Sorry.",
+  "dur": 0.93,
+  "ph": "a\u026a d\u02c8\u026ad. s\u02c8\u0251\u02d0\u0279i."
+ },
+ "e13": {
+  "who": "OldMan",
+  "text": "Seven days. Your nose hasn't moved.",
+  "dur": 3.09,
+  "ph": "s\u02c8\u025bv\u0259n d\u02c8e\u026az. j\u028a\u0279 n\u02c8o\u028az h\u02c8\u00e6z\u0259nt m\u02c8u\u02d0vd."
+ },
+ "e14": {
+  "who": "Youness",
+  "text": "It wanted to.",
+  "dur": 0.94,
+  "ph": "\u026at w\u02c8\u0254nt\u1d7bd tu\u02d0."
+ },
+ "f1": {
+  "who": "OldMan",
+  "text": "Be careful, my son. You only have three. Each dose works on one person. You can use one on yourself, or give them to three different people.",
+  "dur": 10.04,
+  "ph": "bi\u02d0 k\u02c8\u025b\u0279f\u0259l, ma\u026a s\u02c8\u028cn. ju\u02d0 \u02c8o\u028anli h\u00e6v \u03b8\u0279\u02c8i\u02d0. \u02c8i\u02d0t\u0283 d\u02c8o\u028as w\u02c8\u025c\u02d0ks \u02cc\u0254n w\u02c8\u028cn p\u02c8\u025c\u02d0s\u0259n. ju\u02d0 k\u00e6n j\u02c8u\u02d0z w\u02c8\u028cn \u02cc\u0254n j\u0254\u02d0\u0279s\u02c8\u025blf, \u0254\u02d0\u0279 \u0261\u02c8\u026av \u00f0\u02cc\u025bm t\u0259 \u03b8\u0279\u02c8i\u02d0 d\u02c8\u026af\u0279\u0259nt p\u02c8i\u02d0p\u0259l."
+ },
+ "f2": {
+  "who": "Youness",
+  "text": "Thank you. I mean it.",
+  "dur": 1.09,
+  "ph": "\u03b8\u02c8\u00e6\u014bk ju\u02d0. a\u026a m\u02c8i\u02d0n \u026at."
+ },
+ "f3": {
+  "who": "Youness",
+  "text": "Tomorrow, I'll decide.",
+  "dur": 1.16,
+  "ph": "t\u0259m\u02c8\u0251\u02d0\u0279o\u028a, a\u026al d\u1d7bs\u02c8a\u026ad."
+ },
+ "g1": {
+  "who": "Youness",
+  "text": "Oh. There's my face.",
+  "dur": 1.09,
+  "ph": "\u02c8o\u028a. \u00f0\u025b\u0279z ma\u026a f\u02c8e\u026as."
+ },
+ "g2": {
+  "who": "Mia",
+  "text": "Your nose! Where did it go?",
+  "dur": 1.48,
+  "ph": "j\u028a\u0279 n\u02c8o\u028az! w\u02cc\u025b\u0279 d\u02c8\u026ad \u026at \u0261\u02c8o\u028a?"
+ },
+ "g3": {
+  "who": "Youness",
+  "text": "I told the truth for a week.",
+  "dur": 1.42,
+  "ph": "a\u026a t\u02c8o\u028ald \u00f0\u0259 t\u0279\u02c8u\u02d0\u03b8 f\u025a\u0279\u0259 w\u02c8i\u02d0k."
+ },
+ "g4": {
+  "who": "Mia",
+  "text": "How was it?",
+  "dur": 0.77,
+  "ph": "h\u02c8a\u028a w\u028cz \u026at?"
+ },
+ "g5": {
+  "who": "Youness",
+  "text": "Strange. Then quiet. I stopped having to remember things.",
+  "dur": 3.28,
+  "ph": "st\u0279\u02c8e\u026and\u0292. \u00f0\u02c8\u025bn kw\u02c8a\u026a\u0259t. a\u026a st\u02c8\u0251\u02d0pt h\u02cc\u00e6v\u026a\u014b t\u0259 \u0279\u1d7bm\u02c8\u025bmb\u025a \u03b8\u02c8\u026a\u014bz."
+ },
+ "g6": {
+  "who": "Mia",
+  "text": "I ate your noodles. All of them.",
+  "dur": 1.76,
+  "ph": "a\u026a \u02c8e\u026at j\u028a\u0279 n\u02c8u\u02d0d\u0259lz. \u02c8\u0254\u02d0l \u028cv \u00f0\u02cc\u025bm."
+ },
+ "g7": {
+  "who": "Youness",
+  "text": "I know.",
+  "dur": 0.62,
+  "ph": "a\u026a n\u02c8o\u028a."
+ },
+ "g8": {
+  "who": "Youness",
+  "text": "This is for you.",
+  "dur": 0.93,
+  "ph": "\u00f0\u026as \u026az f\u0254\u02d0\u0279 ju\u02d0."
+ },
+ "g9": {
+  "who": "Mia",
+  "text": "I can see my feet!",
+  "dur": 1.21,
+  "ph": "a\u026a k\u00e6n s\u02c8i\u02d0 ma\u026a f\u02c8i\u02d0t!"
+ },
+ "g10": {
+  "who": "Youness",
+  "text": "There's one left.",
+  "dur": 0.94,
+  "ph": "\u00f0\u025b\u0279z w\u02c8\u028cn l\u02c8\u025bft."
+ },
+ "g11": {
+  "who": "Mia",
+  "text": "Johnny.",
+  "dur": 0.63,
+  "ph": "d\u0292\u02c8\u0251\u02d0ni."
+ },
+ "h1": {
+  "who": "Johnny",
+  "text": "Medicine? I don't need medicine. I'm completely fine.",
+  "dur": 2.95,
+  "ph": "m\u02c8\u025bd\u0259s\u0259n? a\u026a d\u02c8o\u028ant n\u02c8i\u02d0d m\u02c8\u025bd\u0259s\u0259n. a\u026am k\u0259mpl\u02c8i\u02d0tli f\u02c8a\u026an."
+ },
+ "h2": {
+  "who": "Johnny",
+  "text": "I'm not fine. I haven't turned around indoors since spring.",
+  "dur": 3.09,
+  "ph": "a\u026am n\u02cc\u0251\u02d0t f\u02c8a\u026an. a\u026a h\u02c8\u00e6v\u0259nt t\u02c8\u025c\u02d0nd \u025a\u0279\u02c8a\u028and \u026and\u02c8\u0254\u02d0\u0279z s\u02c8\u026ans sp\u0279\u02c8\u026a\u014b."
+ },
+ "h3": {
+  "who": "Johnny",
+  "text": "Please. Help me.",
+  "dur": 1.11,
+  "ph": "pl\u02c8i\u02d0z. h\u02c8\u025blp m\u02cci\u02d0."
+ },
+ "h4": {
+  "who": "Johnny",
+  "text": "I can touch my own face.",
+  "dur": 1.7,
+  "ph": "a\u026a k\u00e6n t\u02c8\u028ct\u0283 ma\u026a \u02c8o\u028an f\u02c8e\u026as."
+ },
+ "h5": {
+  "who": "Johnny",
+  "text": "Thank you. Both of you.",
+  "dur": 1.48,
+  "ph": "\u03b8\u02c8\u00e6\u014bk ju\u02d0. b\u02c8o\u028a\u03b8 \u028cv ju\u02d0."
+ },
+ "h6": {
+  "who": "Johnny",
+  "text": "Does anyone need a four meter scarf?",
+  "dur": 2.09,
+  "ph": "d\u02c8\u028cz \u02c8\u025bn\u026aw\u02cc\u028cn n\u02c8i\u02d0d \u0250 f\u02c8\u0254\u02d0\u0279 m\u02c8i\u02d0\u027e\u025a sk\u02c8\u0251\u02d0\u0279f?"
+ },
+ "i1": {
+  "who": "Johnny",
+  "text": "Jenny. I burned dinner.",
+  "dur": 1.51,
+  "ph": "d\u0292\u02c8\u025bni. a\u026a b\u02c8\u025c\u02d0nd d\u02c8\u026an\u025a."
+ },
+ "i2": {
+  "who": "Jenny",
+  "text": "You really did.",
+  "dur": 0.9,
+  "ph": "ju\u02d0 \u0279\u02c8i\u0259li d\u02c8\u026ad."
+ },
+ "i3": {
+  "who": "Boss",
+  "text": "Good evening.",
+  "dur": 0.92,
+  "ph": "\u0261\u02c8\u028ad \u02c8i\u02d0vn\u026a\u014b."
+ },
+ "i4": {
+  "who": "Mia",
+  "text": "Can I have a bite of yours?",
+  "dur": 1.49,
+  "ph": "k\u00e6n a\u026a h\u00e6v \u0250 b\u02c8a\u026at \u028cv j\u02c8\u0254\u02d0\u0279z?"
+ },
+ "i5": {
+  "who": "Youness",
+  "text": "No.",
+  "dur": 0.54,
+  "ph": "n\u02c8o\u028a."
+ },
+ "i6": {
+  "who": "Mia",
+  "text": "Well, that's honest.",
+  "dur": 1.1,
+  "ph": "w\u02c8\u025bl, \u00f0\u00e6ts \u02c8\u0251\u02d0n\u026ast."
+ },
+ "i7": {
+  "who": "Youness",
+  "text": "Turns out, the truth is shorter.",
+  "dur": 1.42,
+  "ph": "t\u02c8\u025c\u02d0nz \u02c8a\u028at, \u00f0\u0259 t\u0279\u02c8u\u02d0\u03b8 \u026az \u0283\u02c8\u0254\u02d0\u0279\u027e\u025a."
+ }
+}

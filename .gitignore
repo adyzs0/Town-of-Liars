@@ -1,0 +1,6 @@
+__pycache__/
+renders/
+scenes/*.blend
+scenes/*.blend1
+scenes/scene_*.json
+!scenes/town_cache.blend

@@ -1,0 +1,41 @@
+name: Render film
+on:
+  workflow_dispatch:
+    inputs:
+      scenes:
+        description: 'Scenes to render, as a list'
+        default: '["1","2","3","4","5a","5b","5c","5d","6a","6b","7a","7b","8","9"]'
+permissions:
+  contents: read
+jobs:
+  scene:
+    name: Scene ${{ matrix.scene }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        scene: ${{ fromJSON(inputs.scenes) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13', cache: pip }
+      - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg fonts-dejavu libsm6 libxi6 libxrender1 libxfixes3 libxkbcommon0 libxxf86vm1 libegl1 libgl1 libsndfile1
+      - run: pip install -r requirements.txt
+      - uses: actions/cache/restore@v4
+        with:
+          path: renders/scene_${{ matrix.scene }}
+          key: scene-${{ matrix.scene }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: scene-${{ matrix.scene }}-${{ github.sha }}-
+      - run: python scripts/render_one.py ${{ matrix.scene }}
+      - if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: renders/scene_${{ matrix.scene }}
+          key: scene-${{ matrix.scene }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clip_${{ matrix.scene }}
+          path: renders/clip_${{ matrix.scene }}.*
+          if-no-files-found: error
+          retention-days: 7
