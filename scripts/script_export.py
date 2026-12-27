@@ -4,7 +4,7 @@ ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # voice model
 import json,numpy as np,soundfile as sf,subprocess
 from script import SCENES,START,VOICE
 R=ROOT+'/'; info=json.load(open(R+'audio/film_dialogue/lines.json')); N=dict(OldMan='Old man',HatMan='Man with hat',Boss='Town boss',Vendor='Fish seller',Keeper='Shopkeeper'); nm=lambda w:N.get(w,w)
-o=['# Youness and the Town of Liars','','**Full film script, 6 min 26 s, 9 scenes**','','👃 marks a lie: the nose grows by exactly 5 cm, and the new length is shown.','']; nose=dict(START); y=[]; sr=24000; clock=0
+o=['# Youness and the Town of Liars','','**Full film script, about 7 minutes, 9 scenes**','','👃 marks a lie: the nose grows by exactly 5 cm, and the new length is shown.','']; nose=dict(START); y=[]; sr=24000; clock=0
 for sid,title,place,items in SCENES:
     o+=[f'## Scene {sid}: {title}','',f'*{place}*','']; y.append(np.zeros(int(sr*1.1)))
     for it in items:

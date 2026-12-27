@@ -1,6 +1,6 @@
 # Youness and the Town of Liars
 
-**Full film script, 6 min 26 s, 9 scenes**
+**Full film script, about 7 minutes, 9 scenes**
 
 👃 marks a lie: the nose grows by exactly 5 cm, and the new length is shown.
 

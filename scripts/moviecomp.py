@@ -74,10 +74,27 @@ def video(sid):
         for k in range(n): ff.stdin.write(S.frame(1+k*24/FO).tobytes())
         ff.stdin.close(); assert ff.wait()==0; a=moviesound.scene_mix(sid)[:n*48000//FO]
     L=n*48000//FO; a=np.pad(a,((0,max(0,L-len(a))),(0,0))); sf.write(f'{ROOT}/renders/clip_{sid}.wav',a.clip(-1,1),48000); os.replace(out+'.t.mp4',out); print('CLIP',sid,n/FO,'s')
+HOLD={'s4_04_one':4,'s5a_02_swallow':3}      # pictures held at the end of a shot (others: 2)
+def held(sid,n):
+    """for every picture of a clip: which picture to show. The last ones of a shot already move towards the next shot's pose, so the last good one is held"""
+    import comp
+    m=list(range(n)); sh=[(a,b+1,x) for x,a,b in comp.SHOTS] if sid=='preview' else [(x['a'],x['b'],x['name']) for x in json.load(open(f'{ROOT}/scenes/scene_{sid}.json'))['shots']]
+    for a,b,x in sh:
+        e=min(n,int(np.ceil((b-1)*FO/24-1e-6))); h=HOLD.get(x,2); m[e-h:e]=[e-h-1]*h
+    return m
 def film(name='Youness_and_the_Town_of_Liars.mp4'):
     import soundfile as sf
-    L=ROOT+'/renders/list.txt'; open(L,'w').write(''.join(f"file 'clip_{x}.mp4'\n" for x in ORDER)); au=np.concatenate([sf.read(f'{ROOT}/renders/clip_{x}.wav')[0] for x in ORDER]); fd=48000*2; au[-fd:]*=np.linspace(1,0,fd)[:,None]; sf.write(ROOT+'/renders/film.wav',au,48000); out=f'{ROOT}/{name}'
-    subprocess.check_call(['ffmpeg','-y','-loglevel','error','-f','concat','-safe','0','-i',L,'-i',ROOT+'/renders/film.wav','-map','0:v','-map','1:a','-c:v','copy','-af','loudnorm=I=-16:TP=-1.5:LRA=11','-ar','48000','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',out+'.t.mp4']); os.replace(out+'.t.mp4',out); print('FILM',out)
+    au=[]; out=f'{ROOT}/{name}'; v=ROOT+'/renders/film_silent.mp4'; ff=writer(v+'.t.mp4')
+    for x in ORDER:
+        a=sf.read(f'{ROOT}/renders/clip_{x}.wav')[0]; n=round(len(a)*FO/48000); m=held(x,n); au.append(a); last=None; r=subprocess.Popen(['ffmpeg','-v','error','-i',f'{ROOT}/renders/clip_{x}.mp4','-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)
+        for k in range(n):
+            q=r.stdout.read(W*H*3); assert len(q)==W*H*3,(x,k)
+            if m[k]==k: last=q
+            ff.stdin.write(last)
+        assert not r.stdout.read(1),x; r.wait()
+    ff.stdin.close(); assert ff.wait()==0; os.replace(v+'.t.mp4',v)
+    au=np.concatenate(au); fd=48000*2; au[-fd:]*=np.linspace(1,0,fd)[:,None]; sf.write(ROOT+'/renders/film.wav',au,48000)
+    subprocess.check_call(['ffmpeg','-y','-loglevel','error','-i',v,'-i',ROOT+'/renders/film.wav','-map','0:v','-map','1:a','-c:v','copy','-af','loudnorm=I=-16:TP=-2:LRA=11','-ar','48000','-c:a','aac','-b:a','192k','-movflags','+faststart',out+'.t.mp4']); os.replace(out+'.t.mp4',out); print('FILM',out)
 def status():
     T=D=0
     for x in ORDER[:1]+ORDER[2:]:
