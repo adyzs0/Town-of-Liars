@@ -94,7 +94,7 @@ class Stage:
         for prop,n,side,f0,f1,off,rot in s.holds:
             rg=s.A[n].C.rig
             for f in list(range(f0,f1,2))+[f1]:
-                s.sc.frame_set(f); g=lambda b:rg.matrix_world@rg.pose.bones[b].tail.lerp(rg.pose.bones[b].head,.45); p=g('hand.L').lerp(g('hand.R'),.5) if side=='B' else g('hand.'+side); a=rg.rotation_euler.z; o=Vector(off); prop.location=p+Vector((o.x*math.cos(a)-o.y*math.sin(a),o.x*math.sin(a)+o.y*math.cos(a),o.z)); prop.keyframe_insert('location',frame=f)
+                s.sc.frame_set(f); g=lambda b:rg.matrix_world@rg.pose.bones[b].tail.lerp(rg.pose.bones[b].head,.45); p=g('head') if side=='H' else g('hand.L').lerp(g('hand.R'),.5) if side=='B' else g('hand.'+side); a=rg.rotation_euler.z; o=Vector(off); prop.location=p+Vector((o.x*math.cos(a)-o.y*math.sin(a),o.x*math.sin(a)+o.y*math.cos(a),o.z)); prop.keyframe_insert('location',frame=f)
                 if rot: prop.rotation_euler=[math.radians(x) for x in rot]; prop.keyframe_insert('rotation_euler',frame=f)
         for o in s.sc.objects: o.hide_viewport=False
     def audible(s,n,f):
@@ -133,6 +133,8 @@ def mode(s,I,sh,plate,cull=()):
     if plate and full:     # wide shots redraw the street with its shadows, so the plate must be empty
         for n in I['cast']:
             for o in [o for o in bpy.data.collections[n].all_objects if o]: o.hide_render=True
+    for o in s.objects:      # something that slides during this shot must not leave its shadow in the still background
+        if plate and o.get('slides') and o['slides'] in sh['name']: o.hide_render=True
     fill(s,I,sh)
     r.film_transparent=not plate; r.image_settings.file_format='PNG'; r.image_settings.color_mode='RGB' if plate else 'RGBA'; r.image_settings.compression=30; s.cycles.samples=RC.SAMPLES_PLATE if plate else (6 if full else RC.SAMPLES_ACTORS); s.cycles.adaptive_threshold=.02 if plate else RC.NOISE_ACTORS
 FILL=dict(day=(34,(1.,.95,.88)),morning=(30,(1.,.90,.78)),evening=(17,(1.,.84,.70)),night=(13,(1.,.84,.68)))

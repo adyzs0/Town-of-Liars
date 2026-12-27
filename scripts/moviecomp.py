@@ -55,7 +55,7 @@ def title(G,t):
     if not two: d.text((W/2,H*.36),'YOUNESS',font=font(74),fill=255,anchor='mm'); d.text((W/2,H*.50),'and the Town of Liars',font=font(41),fill=255,anchor='mm')
     else:
         for i,(x,z) in enumerate((('Story by Youness',30),('Animated in Blender',22),('Voices: Kokoro (Apache 2.0)',22),('No noses were harmed.',22))): d.text((W/2,H*.30+i*46+(10 if i else 0)),x,font=font(z),fill=255 if i==0 else 215,anchor='mm')
-    m=np.asarray(m).astype(np.float32)[...,None]/255*a*q; return (G*(1-.45*a)*(1-m)+np.array([255,214,150])*m).clip(0,255).astype(np.uint8)
+    m=np.asarray(m).astype(np.float32)[...,None]/255*a*q; return (G*(1-.76*a)*(1-m)+np.array([255,214,150])*m).clip(0,255).astype(np.uint8)
 ENC=['-c:v','libx264','-crf','17','-preset','medium','-pix_fmt','yuv420p','-r',str(FO)]
 def writer(out): return subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FO),'-i','-',*ENC,out],stdin=subprocess.PIPE)
 def nframes(sid): return round((json.load(open(f'{ROOT}/scenes/scene_{sid}.json'))['end']-1)/24*FO)

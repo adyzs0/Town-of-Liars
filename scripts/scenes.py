@@ -127,7 +127,7 @@ def s3():
 # -------------------------------------------------- props for 4-9
 def bucket(k,water=True,sc=1.3):
     import bpy; from town import lathe,cyl; from char import pmat,mkobj; into_town(); W=bpy.data.materials['Wood']; o=lathe(f'Bucket{k}',(0,0,0),[(.001,0),(.10,0),(.135,.24),(.125,.24),(.092,.02),(.001,.02)],W); kids=[]
-    for z,r in((.05,.108),(.19,.131)): c=cyl(f'BHoop{k}{z}',(0,0,z),r,.022,bpy.data.materials['Iron']); kids.append(c)
+    for z,r in((.05,.111),(.19,.1335)): c=cyl(f'BHoop{k}{z}',(0,0,z),r,.022,bpy.data.materials['Iron']); kids.append(c)
     if water: m=bpy.data.materials.get('Water') or pmat('Water',(.10,.24,.32),.04,.25,14,Coat_Weight=1.); kids.append(cyl(f'BWater{k}',(0,0,.205),.120,.006,m))
     for c in kids: c.parent=o
     o.scale=(sc,)*3; return [o]+kids
@@ -180,7 +180,7 @@ def lie_down(a,f,x,y,z):
     a.rx=-90; a.place(f,x,y,-90,z); a.fix(f)
 # -------------------------------------------------- 4
 def s4():
-    s=Stage('4','day',4); hide('Table','Chair','TabBowl','Cup','Lamp','Fairy'); bench(-7.1,-.75); s.prop(*[o for o in town() if o.name in('WBucket','WRope')]); bpy=G(); wb=bpy.data.objects['WBucket']; rope=bpy.data.objects['WRope']; bs=[bucket(k) for k in range(5)]; [s.prop(*b) for b in bs]; B=[b[0] for b in bs]; hat=bucket(9,False,1.75); s.prop(*hat); hat=hat[0]; s.root()
+    s=Stage('4','day',4); hide('Table','Chair','TabBowl','Cup','Lamp','Fairy'); bench(-7.1,-.75); s.prop(*[o for o in town() if o.name in('WBucket','WRope')]); bpy=G(); wb=bpy.data.objects['WBucket']; rope=bpy.data.objects['WRope']; bs=[bucket(k) for k in range(5)]; [s.prop(*b) for b in bs]; B=[b[0] for b in bs]; hat=bucket(9,False,1.95); s.prop(*hat); hat=hat[0]; s.root()
     for o in B+[hat]: key(o,1,(0,0,-9))
     Y,O,CA,D=s.cast('Youness','OldMan','ChatA','DinerB'); s.nose('Youness',8.5); wx,wy=-4.6,-.9; Y.place(1,-3.55,-1.62,66); O.place(1,-2.62,-1.42,-80); CA.place(1,-7.45,-.80,0,-.375); D.place(1,-6.8,-.80,0,-.375); s.all_start(); CA.sit(); D.sit(); CA.gaze(5,(-4.6,-1.4,1.3)); D.gaze(5,(-4.6,-1.4,1.3))
     yh=(-3.55,-1.62,1.5); oh=(-2.62,-1.42,1.5); oc=((-3.95,-2.55,1.55),(-2.70,-1.45,1.46),50,2.8,(-2.7,-1.45,1.5)); yc=((-2.35,-2.72,1.55),(-3.50,-1.60,1.45),50,2.8,(-3.5,-1.6,1.5))
@@ -198,21 +198,21 @@ def s4():
     from acting import ARMS
     s.shot('one',(-2.95,-3.05,1.52),(-4.28,-1.86,1.42),46,2.8,None,['Youness']); a=s.t; Y.place(a-1,-4.35,-1.92,48); Y.busy={'L':a-20,'R':a-20}; [arm(Y.C,a+q,'both',sd) for q in(-1,30) for sd in'LR']; key(B[0],a-1,(0,0,-9)); s.hold(B[0],'Youness','B',a,a+34,(0,-.02,-.23)); Y.gaze(a-6,(-3.1,-2.8,1.5)); Y.feel(a,smile=.9,up=.5); s.wait(.3); s.say('d3'); s.wait(.1)
     def trudge(k,a,x0,x1,y,d):
-        key(B[k],a-2,(0,0,-9)); Y.place(a-1,x0,y,90); Y.walk(a,a+d,(x1,y),per=22); [arm(Y.C,a+q,'both',sd) for q in range(0,d+6,6) for sd in'LR']; [Y.lean(a+q,10+3*math.sin(q),6*math.sin(q*.28),5*math.cos(q*.28)) for q in range(0,d,5)]; s.hold(B[k],'Youness','B',a,a+d+4,(0,-.02,-.23)); Y.gaze(a,(x1+1,y,1.2)); Y.feel(a,op=1.2,up=.8,frown=.5,smile=0)
+        key(B[k],a-2,(0,0,-9)); Y.place(a-1,x0,y,90); Y.walk(a,a+d,(x1,y),per=22); [arm(Y.C,a+q,'both',sd) for q in range(0,d+9,3) for sd in'LR']; key(B[k],a-1,(0,0,-9),(0,0,0)); [Y.lean(a+q,10+3*math.sin(q),6*math.sin(q*.28),5*math.cos(q*.28)) for q in range(0,d,5)]; s.hold(B[k],'Youness','B',a,a+d+4,(0,-.02,-.23)); Y.gaze(a,(x1+1,y,1.2)); Y.feel(a,op=1.2,up=.8,frown=.5,smile=0)
     s.shot('carry',(-2.6,-6.3,1.6),(-2.7,-1.9,1.05),36,5.6,None,['Youness','OldMan'],full=True,push=(1.,1.08,.5,.55)); a=s.t; O.place(a-1,-1.45,-1.25,-28); O.gaze(a,(-3,-2,1.4)); trudge(0,a,-4.1,-2.05,-2.15,96); [splash(s,-3.9+.5*i,-2.35,1.1,a+14+24*i,5,1.6,'c') for i in range(4)]; key(B[0],a+112,(-2.0,-1.95,0)); Y.lean(a+104,30); Y.lean(a+122,0); s.wait(4.9)
     # slip
     s.shot('two',(-2.0,-5.7,1.35),(-2.85,-1.95,.90),38,4,None,['Youness','OldMan'],full=True,push=(1.,1.06,.45,.55)); a=s.t; key(B[0],a-1,(-1.35,-1.95,0)); trudge(1,a,-4.3,-2.95,-2.15,52); s.wait(.5); s.say('d4'); f=a+54; Y.feel(f,4,op=1.5,up=1.8,frown=0); Y.lean(f,8); Y.lean(f+6,-34); Y.place(f+4,-2.95,-2.15,90); 
     for q,x,z in((0,-2.95,0),(6,-2.82,.10),(13,-2.75,-.78)): Y._place(f+4+q,x,-2.15,90,z)
     from char import bone
     for sd in'LR': bone(Y.C,f'thigh.{sd}',f+4,(6,0,0)); bone(Y.C,f'shin.{sd}',f+4,(-8,0,0)); bone(Y.C,f'thigh.{sd}',f+16,(86,0,-6 if sd=='L' else 6)); bone(Y.C,f'shin.{sd}',f+16,(-8,0,0)); arm(Y.C,f+8,'up',sd); arm(Y.C,f+20,'rest',sd)
-    Y.lean(f+18,4); key(B[1],f+6,(-2.6,-2.15,1.5)); key(B[1],f+13,(-2.65,-2.15,2.1),(150,0,0)); key(B[1],f+14,(0,0,-9),(0,0,0)); key(hat,f+13,(-2.68,-2.15,2.1),(150,0,0)); key(hat,f+20,(-2.69,-2.15,1.02),(180,0,0)); splash(s,-2.7,-2.15,1.0,f+20,16,2.6,'s'); s.fx('thud',f+17); s.fx('bonk',f+21); O.react(f+22,'no'); s.t=f+34; s.wait(.3)
-    s.shot('still_two',(-1.35,-3.15,.92),(-2.70,-2.13,.76),50,2.8,None,['Youness'],push=(1.,1.05,.5,.42)); a=s.t; Y._place(a,-2.75,-2.15,58,-.78); key(hat,a,(-2.76,-2.19,.93),(180,8,0)); Y.gaze(a-6,(-1.4,-3.1,.95)); Y.feel(a-2,op=.65,low=.4,up=-.2,frown=.5,one=.6); s.fx('drip',a+8); s.fx('drip',a+22); s.wait(1.0); s.say('d5',energy=.4); s.wait(.9)
+    Y.lean(f+18,4); key(B[1],f+2,rot=(0,0,0)); key(B[1],f+6,(-2.6,-2.15,1.5)); key(B[1],f+13,(-2.65,-2.15,2.1),(150,0,0)); key(B[1],f+14,(0,0,-9),(0,0,0)); key(hat,f+13,(-2.68,-2.15,2.1),(150,0,0)); hat0=f+20; splash(s,-2.7,-2.15,1.0,f+20,16,2.6,'s'); s.fx('thud',f+17); s.fx('bonk',f+21); O.react(f+22,'no'); s.t=f+34; s.wait(.3)
+    s.shot('still_two',(-1.35,-3.15,.92),(-2.70,-2.13,.76),50,2.8,None,['Youness'],push=(1.,1.05,.5,.42)); a=s.t; Y._place(a,-2.75,-2.15,58,-.78);  Y.gaze(a-6,(-1.4,-3.1,.95)); Y.feel(a-2,op=.65,low=.4,up=-.2,frown=.5,one=.6); s.fx('drip',a+8); s.fx('drip',a+22); s.wait(1.0); s.say('d5',energy=.4); s.wait(.9)
     # three quick ones
     for sd in'LR': bone(Y.C,f'thigh.{sd}',s.t,(0,0,0)); bone(Y.C,f'shin.{sd}',s.t,(0,0,0))
-    key(hat,s.t,(0,0,-9)); a=s.t; Y.place(a,-4.35,-1.78,172); Y.feel(a,3,op=1.,low=0,up=0,frown=.4,one=0)
+    s.hold(hat,'Youness','H',hat0,s.t-1,(0,-.055,.245),(180,6,0)); key(hat,s.t,(0,0,-9)); a=s.t; Y.place(a,-4.35,-1.78,172); Y.feel(a,3,op=1.,low=0,up=0,frown=.4,one=0)
     s.shot('three',(-3.1,-2.9,1.6),(-4.45,-1.35,1.25),44,2.8,None,['Youness']); s.fx('splash',a+4,.6); [(arm(Y.C,a+6*i,'reach' if i%2 else 'both','L'),arm(Y.C,a+6*i,'both' if i%2 else 'reach','R'),Y.lean(a+6*i,8 if i%2 else -6)) for i in range(8)]; [s.fx('creak',a+12*i,.4) for i in range(3)]; s.wait(1.6)
-    a=s.t; Y.lean(a,0); s.shot('four',(-1.6,-3.6,1.5),(-2.75,-2.1,1.22),44,2.8,None,['Youness','OldMan']); trudge(3,a,-3.5,-2.55,-2.15,44); splash(s,-2.9,-2.35,1.1,a+16,6,1.6,'f'); s.wait(1.7)
-    a=s.t; s.shot('five',(-.9,-3.7,.75),(-1.9,-2.0,.45),44,2.8,None,['Youness'],push=(1.,1.08,.5,.6)); xs=[-1.0-.38*i for i in range(5)]; [key(B[i],a-1,(xs[i],-1.95,0)) for i in range(4)]; key(B[1],a-1,(xs[1],-1.95,0),(0,0,0)); Y.place(a-1,-2.72,-1.95,90); Y.lean(a-1,40); key(B[4],a-1,(xs[4]+.0,-1.95,.45)); key(B[4],a+12,(xs[4],-1.95,0)); s.fx('thud',a+12,.7); splash(s,xs[4],-1.95,.3,a+13,7,1.6,'v'); [arm(Y.C,a+q,'both',sd) for q in(-1,12) for sd in'LR']; [arm(Y.C,a+30,'rest',sd) for sd in'LR']; Y.lean(a+30,20); s.wait(1.7)
+    a=s.t; Y.lean(a,0); s.shot('four',(-1.6,-3.6,1.5),(-2.75,-2.1,1.22),44,2.8,None,['Youness','OldMan']); trudge(3,a,-3.5,-2.72,-2.15,34); splash(s,-2.9,-2.35,1.1,a+16,6,1.6,'f'); s.wait(1.7)
+    a=s.t; s.shot('five',(-.9,-3.7,.75),(-1.9,-2.0,.45),44,2.8,None,['Youness'],push=(1.,1.08,.5,.6)); xs=[-1.0-.38*i for i in range(5)]; [key(B[i],a-1,(xs[i],-1.95,0)) for i in range(4)]; key(B[1],a-1,(xs[1],-1.95,0),(0,0,0)); Y.place(a-1,-3.0,-1.95,90); Y.lean(a-1,40); key(B[4],a-1,(xs[4]+.0,-1.95,.45)); key(B[4],a+12,(xs[4],-1.95,0)); s.fx('thud',a+12,.7); splash(s,xs[4],-1.95,.3,a+13,7,1.6,'v'); [arm(Y.C,a+q,'both',sd) for q in(-1,12) for sd in'LR']; [arm(Y.C,a+30,'rest',sd) for sd in'LR']; Y.lean(a+30,20); s.wait(1.7)
     s.shot('i_count_five',(-1.85,-5.5,1.6),(-1.9,-1.8,.82),37,4,None,['Youness','OldMan'],full=True,push=(1.,1.07,.5,.5)); a=s.t; Y.place(a-1,-3.05,-1.95,82); O.place(a-1,-1.75,-1.22,-18); Y.lean(a,16); Y.busy={'L':a,'R':a}; Y.gaze(a,(-1.75,-1.3,1.5)); O.gaze(a,(-1.8,-1.95,.2)); s.wait(.7); O.hand(s.t-8,'palm','R',50); s.say('d6',to=(-3.05,-1.95,1.5),energy=.8); s.wait(.2)
     s.shot('arms_disagree',(-1.75,-2.95,1.45),(-3.0,-1.97,1.36),50,2.8,None,['Youness'],push=(1.,1.05,.5,.42)); s.wait(.2); Y.feel(s.t,frown=.5,op=.8,up=.3,tilt=-8); Y.hand(s.t,'shrug','L',30,k=.6); Y.hand(s.t,'shrug','R',30,k=.6); s.say('d7',to=(-1.75,-1.3,1.5)); s.wait(1.1); s.save()
 # -------------------------------------------------- 5a  evening: the last task + day 1
@@ -359,7 +359,7 @@ def s9():
     for q in range(0,30,5): Y.lean(s.t+q,3 if (q//5)%2 else -3); K(Y.C,'jaw_open',s.t+q,.35 if (q//5)%2 else .12)
     K(Y.C,'jaw_open',s.t+32,0); s.fx('laugh',s.t,.0); s.wait(1.3)
     a=s.t; s.shot('shares',*two,['Youness','Mia','ChatA','ChatB'],push=(1.03,1.09,.5,.45)); Y.busy={'L':a,'R':a}; Y.hand(a,'reach','L',22,k=.8); 
-    for o in mine: p=o.location.copy(); key(o,a+8,tuple(p)); key(o,a+26,(p.x+.27,p.y,p.z))
+    for o in mine: o['slides']='shares'; p=o.location.copy(); key(o,a+8,tuple(p)); key(o,a+26,(p.x+.27,p.y,p.z))
     s.fx('slide',a+9,.6); M.gaze(a+8,(1.4,.36,1.1)); M.feel(a+14,smile=1.,op=1.2,up=1.); Y.relax(a+30,'L'); s.wait(1.8); M.gaze(s.t-12,yh); Y.feel(s.t-6,op=.95,squint=.3,smile=.7); s.say('i7',to=mh,energy=.7); M.react(s.t-6,'nod'); s.wait(.9)
     a=s.t; s.shot('town_glows',(-.2,-10.8,3.5),(.4,.8,3.0),30,8,full=True,card='TITLE',push=(1.20,1.0,.55,.80,.5,.35),scale=120); J.place(a-1,3.95,-1.3,-20); Je.place(a-1,3.45,-1.3,20); J.busy={'L':a,'R':a}; B.place(a-1,-5.6,-2.7,-90); B.walk(a,a+200,(-9.5,-2.7)); CA.place(a-1,-2.6,-1.3,60); CB.place(a-1,-1.95,-1.0,-120); s.wait(9.); s.save()
 ORDER=['1','2','3','4','5a','5b','5c','5d','6a','6b','7a','7b','8','9']
