@@ -68,10 +68,10 @@ class Stage:
             if noses and n in noses: s.nose(n,noses[n])
         return [s.A[n] for n in names]
     def nose(s,n,cm):
-        C=s.A[n].C; C.nose=cm/100; C.rig['nose_length_m']=cm/100
+        C=s.A[n].C; C.nose=cm/100; sc=C.rig.scale.x; C.rig['nose_length_m']=cm/100/sc
         for fc in __import__('npc').curves(C.rig):
             if 'nose_length_m' in fc.data_path:
-                for k in fc.keyframe_points: k.co.y=cm/100
+                for k in fc.keyframe_points: k.co.y=cm/100/sc
         kb=C.head.data.shape_keys.key_blocks; kb['nose_thick'].value=min(1.,max(0,(cm-20)/200))*.75
     def shot(s,name,loc,tgt,lens=50,f=2.8,focus=None,seen=None,full=False,push=(1.,1.05,.5,.45),scale=None,card=None):
         """camera is locked in 3D; push=(zoom start, zoom end, x, y[, x end, y end]) is done in the edit"""

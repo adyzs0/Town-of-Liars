@@ -53,7 +53,11 @@ TOWN={
  'WalkA':   lambda n:recipe(n,(.38,.19,.105),'swept',(.05,.04,.035),(.06,.13,.10),(.12,.09,.055),(.05,.03,.02),.095,jaw=.90,kind='knit'),
  'WalkB':   lambda n:recipe(n,(.28,.13,.065),'bun',(.012,.010,.009),(.48,.20,.09),(.045,.08,.07),(.06,.03,.02),.110,male=0,topcol=stripes((.60,.50,.32),.05),extras=x_bun)}
 def make(name,seed,lod,height=1.):
-    char.LOD=lod; C=build(name,TOWN[name](name),seed); char.LOD=1.; C.rig.scale=(height,)*3; return C
+    char.LOD=lod; C=build(name,TOWN[name](name),seed); char.LOD=1.; C.rig.scale=(height,)*3; C.rig['nose_length_m']=C.nose/height
+    for fc in curves(C.rig):
+        if 'nose_length_m' in fc.data_path:
+            for k in fc.keyframe_points: k.co.y=C.nose/height
+    return C
 def base_pose(C,f=1):
     for g,sd in((1,'L'),(-1,'R')): bone(C,f'uparm.{sd}',f,(5,0,-12*g)); bone(C,f'forearm.{sd}',f,(18,0,0)); bone(C,f'hand.{sd}',f,(5,0,0))
     lids(C,f); look(C,f,0,0); brows(C,f)

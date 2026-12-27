@@ -500,8 +500,8 @@ def blink(C,fr,op=1.,low=0.):
     lids(C,fr-2,op,low); lids(C,fr,0,low); lids(C,fr+1,0,low); lids(C,fr+4,op,low)
 def tell_lie(C,fr,dur=16,n=1):
     """THE nose rule: exactly +0.05 m per lie, with a small overshoot that settles."""
-    a=C.nose; b=round(a+LIE*n,4)
-    for t,x in((0,a),(dur*.55,b+.008),(dur*.8,b-.002),(dur,b)): C.rig['nose_length_m']=float(x); C.rig.keyframe_insert('["nose_length_m"]',frame=fr+t)
+    a=C.nose; b=round(a+LIE*n,4); sc=C.rig.scale.x      # taller and shorter townsfolk also grow by 5 real centimetres
+    for t,x in((0,a),(dur*.55,b+.008),(dur*.8,b-.002),(dur,b)): C.rig['nose_length_m']=float(x)/sc; C.rig.keyframe_insert('["nose_length_m"]',frame=fr+t)
     for t,x in((0,0),(dur*.3,1),(dur*.65,.35),(dur+2,0)): K(C,'nose_pulse',fr+t,x)
     for t,x in((0,0),(dur*.25,1),(dur,.25),(dur+20,0)): K(C,'nostril_flare',fr+t,x)
     C.nose=b; C.log.append((fr,b,'lie'))
