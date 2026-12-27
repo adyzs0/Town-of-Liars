@@ -4,7 +4,7 @@ ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); W,H=960,540
 SHOTS=[('S1_wide',1,96),('S2_youness',97,168),('S3_mia_lie1',169,276),('S4_reaction',277,336),('S5_two_shot_lie2',337,468),('S6_mia_truth',469,552)]
 PUSH={'S1_wide':(1.0,1.15,.45,.62),'S2_youness':(1.,1.035,.4,.45),'S3_mia_lie1':(1.,1.05,.6,.45),'S4_reaction':(1.,1.06,.5,.42),'S5_two_shot_lie2':(1.,1.05,.5,.42),'S6_mia_truth':(1.,1.05,.55,.42)}
 BOX=(.0,1.,.03,.585); _p={}; yy,xx=np.mgrid[0:H,0:W]; VIG=1-.30*(((xx/W-.5)/.72)**2+((yy/H-.5)/.72)**2)[...,None]**1.3; rng=np.random.default_rng(0); GR=[rng.normal(0,1.3,(H,W,1)) for _ in range(6)]
-PLAN=json.load(open(f'{ROOT}/renders/plan.json')); _n=np.random.default_rng(11); _tex=[]
+PLAN=json.load(open(f'{ROOT}/renders/plan.json')) if os.path.exists(f'{ROOT}/renders/plan.json') else {}; _n=np.random.default_rng(11); _tex=[]
 def drawing(f):
     """which rendered drawing is on screen at film frame f"""
     n,a,b=next(x for x in SHOTS if x[1]<=f<x[2]+1); F=PLAN[n]['frames']; ks=sorted(map(int,F)); k=max([x for x in ks if x<=round(f*10)] or ks[:1])
